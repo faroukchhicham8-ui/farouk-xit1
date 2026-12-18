@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#100609">
+  <title>FAROUK XIT</title>
+  <style>
+    :root {
+      --bg:#090508; --panel:#180d12; --red:#ff1744; --red2:#a8002b;
+      --text:#fff4f6; --muted:#b99da5; --green:#20e58b;
+    }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; min-height:100vh; color:var(--text);
+      font-family:Arial,Tahoma,sans-serif;
+      background:radial-gradient(ellipse at 50% 0%,#45101f 0%,#160910 42%,#080508 82%);
+      display:flex; justify-content:center; align-items:center; padding:22px;
+      overflow-x:hidden;
+    }
+    .glow {
+      position:fixed; width:240px; height:240px; border-radius:50%;
+      background:#ff1744; filter:blur(115px); opacity:.16; pointer-events:none;
+    }
+    .glow.one {top:5%;right:-100px}.glow.two {bottom:0;left:-120px}
+    .app {width:min(100%,420px); position:relative; z-index:1}
+    .card {
+      background:linear-gradient(155deg,rgba(35,16,24,.97),rgba(12,8,12,.98));
+      border:1px solid rgba(255,23,68,.35); border-radius:24px;
+      padding:28px 22px; box-shadow:0 18px 60px #0009,0 0 28px #ff17441a;
+      text-align:center;
+    }
+    .brand {font-weight:900;letter-spacing:3px;color:#fff;font-size:25px}
+    .brand span {color:var(--red)}
+    .subtitle {color:var(--muted);font-size:12px;letter-spacing:2px;margin:8px 0 25px}
+    .hidden {display:none!important}
+    input {
+      width:100%; padding:15px 14px; border-radius:12px; outline:none;
+      border:1px solid #673040; background:#0b070a; color:white;
+      text-align:center; font-size:15px; margin:8px 0 14px;
+    }
+    button {
+      border:0; border-radius:12px; padding:14px 18px; width:100%;
+      color:white; font-size:15px; font-weight:800; cursor:pointer;
+      background:linear-gradient(100deg,var(--red2),var(--red));
+      box-shadow:0 7px 22px #ff174433; transition:.2s;
+    }
+    button:active {transform:scale(.98)}
+    .error {color:#ff8da5;font-size:12px;min-height:18px}
+    .loader {
+      width:54px;height:54px;border:4px solid #54202f;border-top-color:var(--red);
+      border-radius:50%;margin:25px auto;animation:spin .8s linear infinite;
+    }
+    @keyframes spin {to{transform:rotate(360deg)}}
+    .f-logo {
+      width:132px;height:132px;margin:5px auto 20px;border-radius:50%;
+      display:grid;place-items:center;font-size:66px;font-weight:1000;
+      color:white;border:2px solid #ff365e;
+      background:radial-gradient(circle,#63152c 0%,#1b0911 66%);
+      box-shadow:0 0 15px #ff1744,0 0 38px #ff174477,inset 0 0 25px #ff174455;
+      animation:pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {50%{box-shadow:0 0 28px #ff1744,0 0 65px #ff174499,inset 0 0 32px #ff174477}}
+    .status {color:var(--muted);font-size:13px;margin:0 0 18px}
+    .action {margin-top:12px}
+    .note {font-size:11px;line-height:1.7;color:#9f858e;margin-top:18px}
+    .top-panel {
+      position:fixed;top:14px;left:50%;transform:translateX(-50%);
+      width:min(calc(100% - 28px),360px);z-index:5;
+      background:rgba(19,9,14,.97);border:1px solid #ff1744;
+      border-radius:18px;padding:16px;box-shadow:0 10px 40px #000b,0 0 24px #ff174455;
+      animation:drop .3s ease-out;
+    }
+    @keyframes drop {from{opacity:0;transform:translate(-50%,-18px)}to{opacity:1;transform:translate(-50%,0)}}
+    .panel-head {display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+    .panel-title {font-weight:900;letter-spacing:1px}
+    .close {width:30px;height:30px;padding:0;background:#32101d;box-shadow:none}
+    .switch-row {display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .switch-label {font-weight:800}
+    .switch {position:relative;width:58px;height:31px;flex:0 0 auto}
+    .switch input {opacity:0;width:0;height:0;margin:0}
+    .slider {position:absolute;inset:0;background:#4a3039;border-radius:30px;cursor:pointer;transition:.25s}
+    .slider:before {content:"";position:absolute;width:23px;height:23px;right:4px;top:4px;background:white;border-radius:50%;transition:.25s}
+    .switch input:checked + .slider {background:#087d50;box-shadow:0 0 13px #20e58b66}
+    .switch input:checked + .slider:before {transform:translateX(-27px)}
+    .switch-state {font-size:11px;color:var(--muted);margin-top:8px;text-align:right}
+    .shizuku-info {margin-top:12px;padding:12px;border-radius:12px;background:#0c080b;color:#c9aeb7;font-size:12px;line-height:1.7;text-align:right}
+    .footer {text-align:center;color:#785d67;font-size:10px;margin-top:16px}
+  </style>
+</head>
+<body>
+  <div class="glow one"></div><div class="glow two"></div>
+  <main class="app">
+    <section class="card" id="login">
+      <div class="brand">FAROUK <span>XIT</span></div>
+      <div class="subtitle">SECURE ACCESS</div>
+      <h3>تسجيل الدخول</h3>
+      <p class="status">أدخل كود الوصول للمتابعة</p>
+      <input id="accessCode" type="text" placeholder="أدخل الكود هنا" autocomplete="off">
+      <button id="loginBtn">دخول</button>
+      <div class="error" id="loginError"></div>
+    </section>
+
+    <section class="card hidden" id="loading">
+      <div class="brand">FAROUK <span>XIT</span></div>
+      <div class="loader"></div>
+      <div>جارٍ تجهيز الواجهة...</div>
+      <div class="subtitle">PLEASE WAIT</div>
+    </section>
+
+    <section class="card hidden" id="home">
+      <div class="brand">FAROUK <span>XIT</span></div>
+      <div class="subtitle">CONTROL CENTER</div>
+      <div class="f-logo">F</div>
+      <p class="status">مرحباً بك في لوحة التحكم</p>
+      <button id="shizukuBtn">تشغيل شيزوكو</button>
+      <div class="shizuku-info hidden" id="shizukuInfo">
+        هذا الزر يفتح تطبيق Shizuku إن كان مثبتاً. أكمل منح الصلاحية من داخل التطبيق
+        ووافق بنفسك على طلبات النظام. صفحة HTML لا تستطيع منح صلاحية Shizuku تلقائياً.
+      </div>
+      <button class="action" id="openBtn">فتح البانل</button>
+      <div class="footer">FAROUK XIT • UI DEMO</div>
+    </section>
+  </main>
+
+  <section class="top-panel hidden" id="controlPanel">
+    <div class="panel-head">
+      <div class="panel-title">🎯 AIM BOT</div>
+      <button class="close" id="closePanel" aria-label="إغلاق">×</button>
+    </div>
+    <div class="switch-row">
+      <span class="switch-label">تشغيل / إيقاف</span>
+      <label class="switch">
+        <input type="checkbox" id="aimSwitch">
+        <span class="slider"></span>
+      </label>
+    </div>
+    <div class="switch-state" id="aimState">الحالة: OFF</div>
+  </section>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    function show(id) {
+      ['login','loading','home'].forEach(name => $(name).classList.toggle('hidden', name !== id));
+    }
+
+    $('loginBtn').addEventListener('click', () => {
+      if ($('accessCode').value.trim() !== 'XIT-ATC85VNK') {
+        $('loginError').textContent = 'الكود غير صحيح، حاول مرة أخرى.';
+        return;
+      }
+      $('loginError').textContent = '';
+      show('loading');
+      setTimeout(() => show('home'), 3000);
+    });
+
+    $('accessCode').addEventListener('keydown', e => {
+      if (e.key === 'Enter') $('loginBtn').click();
+    });
+
+    $('shizukuBtn').addEventListener('click', () => {
+      $('shizukuInfo').classList.toggle('hidden');
+      // Android may handle this intent if the page is opened in a compatible WebView.
+      window.location.href = 'shizuku://';
+    });
+
+    $('openBtn').addEventListener('click', () => $('controlPanel').classList.remove('hidden'));
+    $('closePanel').addEventListener('click', () => $('controlPanel').classList.add('hidden'));
+    $('aimSwitch').addEventListener('change', e => {
+      $('aimState').textContent = 'الحالة: ' + (e.target.checked ? 'ON' : 'OFF');
+    });
+  </script>
+</body>
+</html>
